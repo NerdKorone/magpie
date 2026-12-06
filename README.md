@@ -28,6 +28,9 @@ left out.
 
 ## Install
 
+Prebuilt binaries for Linux, macOS and Windows (amd64 and arm64) are attached to
+every release, with a `checksums.txt` next to them.
+
 ```sh
 go install github.com/NerdKorone/magpie@latest
 ```
@@ -144,19 +147,16 @@ magpie: nothing in the hoard matches "syc"
 
 Exit codes: `0` success, `1` anything else.
 
-## Bắt đầu nhanh (tiếng Việt)
+## Development
 
 ```sh
-go install github.com/NerdKorone/magpie@latest
-
-magpie add "git reset --hard HEAD@{1}" -l "hoàn tác lần reset trước" -t git
-magpie find reset       # tìm mờ, gõ tắt cũng được: "grh"
-magpie copy reset       # chép vào clipboard
-magpie run reset        # chạy luôn
-magpie                  # xem chú chim và những mục lấp lánh nhất
+go test ./...
+go vet ./...
+gofmt -l .
 ```
 
-Toàn bộ dữ liệu nằm trong một file JSON trên máy bạn, không gửi đi đâu cả.
+CI runs those on Linux, macOS and Windows, then drives the CLI end to end. A tag
+matching `v*` builds every platform and publishes a release with checksums.
 
 ## Design rules
 

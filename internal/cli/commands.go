@@ -353,8 +353,13 @@ func (a *app) cmdRun(args []string) int {
 		}
 	}
 
+	// The child inherits our real stdin so interactive programs still work, but
+	// output goes through the app's writers: identical in a terminal, captured
+	// in tests.
 	child := shellCommand(e.Cmd)
-	child.Stdin, child.Stdout, child.Stderr = os.Stdin, os.Stdout, os.Stderr
+	child.Stdin = os.Stdin
+	child.Stdout = a.out
+	child.Stderr = a.errw
 	runErr := child.Run()
 
 	h.Touch(e.ID, true)
