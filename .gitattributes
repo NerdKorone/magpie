@@ -1,0 +1,11 @@
+# Normalise on commit, but keep the working tree identical everywhere so that
+# gofmt (and every other text tool) behaves the same on Windows and Unix.
+* text=auto
+
+*.go           text eol=lf
+*.md           text eol=lf
+*.yml          text eol=lf
+*.yaml         text eol=lf
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+LICENSE        text eol=lf
