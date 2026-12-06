@@ -222,7 +222,7 @@ func (a *app) printEntry(e hoard.Entry) {
 	case e.Runs > 0:
 		meta = append(meta, fmt.Sprintf("%d %s", e.Runs, plural(e.Runs, "run", "runs")))
 	case e.Uses > 0:
-		meta = append(meta, fmt.Sprintf("%d %s", e.Uses, plural(e.Uses, "copy", "copies")))
+		meta = append(meta, fmt.Sprintf("%d %s", e.Uses, plural(e.Uses, "use", "uses")))
 	}
 	if len(e.Tags) > 0 {
 		meta = append(meta, strings.Join(e.Tags, ", "))

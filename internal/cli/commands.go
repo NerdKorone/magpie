@@ -249,7 +249,7 @@ func (a *app) cmdShow(args []string) int {
 		{"dir", orDash(e.Dir)},
 		{"pinned", strconv.FormatBool(e.Pinned)},
 		{"shine", strconv.Itoa(e.Shine())},
-		{"copies", strconv.Itoa(e.Uses)},
+		{"uses", strconv.Itoa(e.Uses)},
 		{"runs", strconv.Itoa(e.Runs)},
 		{"added", e.Created.Local().Format("2006-01-02 15:04")},
 	}
